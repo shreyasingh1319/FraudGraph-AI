@@ -1,6 +1,7 @@
 
 import { NavLink, Routes, Route, Navigate } from 'react-router-dom'
 import FraudDashboard from './FraudDashboard'
+import { useState } from 'react'
 
 import Dashboard from './pages/Dashboard'
 import Complaint from './pages/Complaint'
@@ -19,93 +20,120 @@ import CSVUpload from './pages/CSVUpload'
 import FraudNetwork from './pages/FraudNetwork'
 
 const menuItems = [
-  { path: '/dashboard', label: 'Dashboard' },
-  { path: '/complaint', label: 'Register Complaint / FIR' },
-  { path: '/transaction', label: 'Transaction Details' },
-  { path: '/beneficiary', label: 'Beneficiary Details' },
-  { path: '/money-trail', label: 'Money Trail Investigation' },
-  { path: '/bank-communication', label: 'Bank Communication' },
-  { path: '/evidence', label: 'Evidence Management' },
-  { path: '/freeze-lien', label: 'Freeze / Lien Management' },
-  { path: '/investigation-status', label: 'Investigation Status' },
-  { path: '/report', label: 'PDF Report' },
-  { path: '/risk-analysis', label: 'Account Risk Analysis' },
-  { path: '/ai-assistant', label: 'AI Investigation Assistant' },
-  { path: '/similar-cases', label: 'Similar Case Finder' },
-  { path: '/csv-upload', label: 'CSV Upload' },
-  { path: '/fraud-network', label: 'Fraud Network Graph' }
+  { path: '/dashboard', label: 'Dashboard', icon: '◈' },
+  { path: '/complaint', label: 'Register Complaint / FIR', icon: '▣' },
+  { path: '/transaction', label: 'Transaction Details', icon: '⇄' },
+  { path: '/beneficiary', label: 'Beneficiary Details', icon: '♙' },
+  { path: '/money-trail', label: 'Money Trail Investigation', icon: '⌁' },
+  { path: '/bank-communication', label: 'Bank Communication', icon: '▤' },
+  { path: '/evidence', label: 'Evidence Management', icon: '◫' },
+  { path: '/freeze-lien', label: 'Freeze / Lien Management', icon: '⊗' },
+  { path: '/investigation-status', label: 'Investigation Status', icon: '◎' },
+  { path: '/report', label: 'PDF Report', icon: '▧' },
+  { path: '/risk-analysis', label: 'Account Risk Analysis', icon: '⌁' },
+  { path: '/ai-assistant', label: 'AI Investigation Assistant', icon: '✧' },
+  { path: '/similar-cases', label: 'Similar Case Finder', icon: '⌕' },
+  { path: '/csv-upload', label: 'CSV Upload', icon: '⇧' },
+  { path: '/fraud-network', label: 'Fraud Network Graph', icon: '⌘' }
 ]
 
 function App() {
-  return (
-    <div style={{
-      display: 'flex',
-      minHeight: '100vh',
-      background: '#070b18',
-      color: '#e6edff',
-      fontFamily: 'Arial'
-    }}>
-      <aside style={{
-        width: '260px',
-        minWidth: '260px',
-        background: '#101a30',
-        padding: '20px 12px',
-        boxSizing: 'border-box'
-      }}>
-        <h2 style={{ color: '#60a5fa' }}>FraudGraph AI</h2>
-        <p style={{ color: '#91a4c4', fontSize: '12px' }}>
-          INVESTIGATION MENU
-        </p>
+  const [theme, setTheme] = useState('dark')
 
-        {menuItems.map((item, index) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            style={({ isActive }) => ({
-              display: 'block',
-              padding: '11px 10px',
-              margin: '5px 0',
-              borderRadius: '6px',
-              textDecoration: 'none',
-              color: '#e6edff',
-              background: isActive ? '#2563eb' : 'transparent',
-              fontSize: '13px'
-            })}
-          >
-            {String(index + 1).padStart(2, '0')} {item.label}
-          </NavLink>
-        ))}
+const toggleTheme = () => {
+  setTheme(current => current === 'dark' ? 'light' : 'dark')
+}
+  return (
+    <div className={`app-shell ${theme}-theme`}>
+
+      {/* SIDEBAR */}
+      <aside className="sidebar">
+
+        <div className="brand">
+          <div className="brand-icon"></div>
+          <div>
+            <h2>FraudGraph <span>AI</span></h2>
+            <small>INTELLIGENCE SYSTEM</small>
+          </div>
+        </div>
+
+        <div className="sidebar-divider"></div>
+
+        <p className="menu-heading"></p>
+
+        <nav className="navigation">
+          {menuItems.map((item, index) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `nav-item ${isActive ? 'active' : ''}`
+              }
+            >
+              <span className="nav-icon">{item.icon}</span>
+              <span className="nav-label">{item.label}</span>
+              <span className="nav-number">
+                
+              </span>
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="sidebar-footer">
+          <span className="status-dot"></span>
+        
+        </div>
       </aside>
 
-      <main style={{
-        flex: 1,
-        minWidth: 0,
-        padding: '30px'
-      }}>
-        <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/complaint" element={<Complaint />} />
-          <Route path="/transaction" element={<Transaction />} />
-          <Route path="/beneficiary" element={<Beneficiary />} />
-          <Route path="/money-trail" element={<MoneyTrail />} />
-          <Route path="/bank-communication" element={<BankCommunication />} />
-          <Route path="/evidence" element={<Evidence />} />
-          <Route path="/freeze-lien" element={<FreezeLien />} />
-          <Route path="/investigation-status" element={<InvestigationStatus />} />
-          <Route path="/report" element={<Report />} />
-          <Route path="/risk-analysis" element={<RiskAnalysis />} />
-          <Route path="/ai-assistant" element={<AIAssistant />} />
-          <Route path="/similar-cases" element={<SimilarCases />} />
-          <Route path="/csv-upload" element={<CSVUpload />} />
-          <Route path="/fraud-network" element={<FraudNetwork />} />
-          <Route path="/original-dashboard" element={<FraudDashboard />} />
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
-        </Routes>
+      {/* MAIN CONTENT */}
+      <main className="main-content">
+
+        <div className="topbar">
+  <div>
+    <h1>Fraud Intelligence Center</h1>
+    <p>AI-powered financial fraud detection and investigation</p>
+  </div>
+
+  <button className="theme-toggle" onClick={toggleTheme}>
+    {theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode'}
+  </button>
+</div>
+          <div className="system-status">
+            <span className="status-dot"></span>
+            ALL SYSTEMS ACTIVE
+          </div>
+        
+
+        <div className="page-content">
+          <Routes>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/complaint" element={<Complaint />} />
+            <Route path="/transaction" element={<Transaction />} />
+            <Route path="/beneficiary" element={<Beneficiary />} />
+            <Route path="/money-trail" element={<MoneyTrail />} />
+            <Route path="/bank-communication" element={<BankCommunication />} />
+            <Route path="/evidence" element={<Evidence />} />
+            <Route path="/freeze-lien" element={<FreezeLien />} />
+            <Route path="/investigation-status" element={<InvestigationStatus />} />
+            <Route path="/report" element={<Report />} />
+            <Route path="/risk-analysis" element={<RiskAnalysis />} />
+            <Route path="/ai-assistant" element={<AIAssistant />} />
+            <Route path="/similar-cases" element={<SimilarCases />} />
+            <Route path="/csv-upload" element={<CSVUpload />} />
+            <Route path="/fraud-network" element={<FraudNetwork />} />
+            <Route path="/original-dashboard" element={<FraudDashboard />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+        </div>
+
+        <footer className="app-footer">
+          FRAUDGRAPH AI <span>•</span> FINANCIAL SECURITY INTELLIGENCE
+        </footer>
+
       </main>
     </div>
   )
 }
-
 
 export default App

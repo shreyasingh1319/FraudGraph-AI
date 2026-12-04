@@ -4,7 +4,7 @@ import axios from 'axios'
 import FraudGraph from './FraudGraph'
 import './App.css'
 
-const API = 'http://127.0.0.1:8002'
+const API = 'http://127.0.0.1:8003'
 
 function InvestigationPage({ activePage }) {
   const [accounts, setAccounts] = useState([])
@@ -663,6 +663,26 @@ const downloadInvestigationReport = async () => {
   boxSizing: 'border-box'
 }
 
+const totalAccounts = accounts.length;
+
+const highRiskCount = accounts.filter(
+  account => account.risk_level === 'High'
+).length;
+
+const mediumRiskCount = accounts.filter(
+  account => account.risk_level === 'Medium'
+).length;
+
+const lowRiskCount = accounts.filter(
+  account => account.risk_level === 'Low'
+).length;
+
+const totalAmount = accounts.reduce(
+  (sum, account) => sum + Number(account.total_amount || 0),
+  0
+);
+
+
   return (
     <div style={{ minHeight: '100vh', color: '#e6edff' }}>
       {(activePage === 'complaint') && (
@@ -797,7 +817,7 @@ const downloadInvestigationReport = async () => {
   <p>Record the bank account that received the fraud amount.</p>
 
   <form onSubmit={addBeneficiary}>
-    <label>Complaint ID *</label>
+   <label>Complaint ID *</label>
     <input style={inputStyle} name="complaint_id" value={beneficiary.complaint_id} onChange={handleBeneficiaryChange} placeholder="Example: INV002" required />
 
     <label>Transaction ID *</label>
@@ -1074,7 +1094,7 @@ const downloadInvestigationReport = async () => {
     <select style={inputStyle} name="action_status" value={freezeRecord.action_status} onChange={handleFreezeChange} required>
       <option value="">Select status</option>
       <option value="Requested">Requested</option>
-      <option value="Pending">Pending</option>
+       <option value="Pending">Pending</option>
       <option value="Partially Frozen">Partially Frozen</option>
       <option value="Frozen">Frozen</option>
       <option value="Rejected">Rejected</option>
@@ -1236,6 +1256,22 @@ const downloadInvestigationReport = async () => {
   )}
 </section>
       )}
+      {activePage === 'dashboard' && (
+  <>
+    <section className="dashboard-welcome">
+      <p className="dashboard-eyebrow">
+        SECURITY OPERATIONS CENTER
+      </p>
+      <h1>FraudGraph AI Dashboard</h1>
+      <p>
+        AI-Powered Financial Fraud Network Detection &amp; Investigation Platform
+      </p>
+    </section>
+
+    {/* Keep all your statistics cards here */}
+    {/* Keep your amount card here */}
+  </>
+)}
       {(activePage === 'risk-analysis' || activePage === 'dashboard') && (
         <section>
         <h2>Account Risk Analysis</h2>
@@ -1417,11 +1453,48 @@ const downloadInvestigationReport = async () => {
         {uploadMessage && <p>{uploadMessage}</p>}
       </section>
       )}
+      
+      
+
+  <>
+    
+
+    <div className="stats-grid">
+      <div className="stat-card">
+        <span>Total Accounts</span>
+        <h2>{totalAccounts}</h2>
+        <small>Accounts analyzed</small>
+      </div>
+
+      <div className="stat-card danger-card">
+        <span>High Risk</span>
+        <h2>{highRiskCount}</h2>
+        <small>Require attention</small>
+      </div>
+
+      <div className="stat-card warning-card">
+        <span>Medium Risk</span>
+        <h2>{mediumRiskCount}</h2>
+        <small>Need review</small>
+      </div>
+
+      <div className="stat-card safe-card">
+        <span>Low Risk</span>
+        <h2>{lowRiskCount}</h2>
+        <small>Lower risk indicators</small>
+      </div>
+    </div>
+
+    <section className="amount-card">
+      <p>Total Transaction Amount Analyzed</p>
+      <h2>₹{totalAmount.toLocaleString('en-IN')}</h2>
+      <small>Based on account risk-analysis data</small>
+    </section>
+  </>
+
+
       {activePage === 'fraud-network' && (
         <section><h2>Fraud Network Graph</h2><p>Visualize connections between suspicious accounts and transactions.</p><FraudGraph key={graphKey} /></section>
-      )}
-      {activePage === 'dashboard' && (
-        <section><h1>FraudGraph AI Dashboard</h1><p>AI-Powered Financial Fraud Network Detection &amp; Investigation Platform</p><p>Monitor suspicious accounts, analyze financial transactions, and investigate fraud networks.</p></section>
       )}
     </div>
   )

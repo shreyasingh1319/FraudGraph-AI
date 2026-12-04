@@ -10,7 +10,7 @@ function FraudGraph() {
   const [cyInstance, setCyInstance] = useState(null)
 
   useEffect(() => {
-    axios.get('http://127.0.0.1:8002/graph-data')
+    axios.get('http://127.0.0.1:8003/graph-data')
       .then(response => {
         setElements([
           ...response.data.nodes,

@@ -4,7 +4,7 @@ import axios from 'axios'
 import FraudGraph from './FraudGraph'
 import './App.css'
 
-const API = 'http://127.0.0.1:8002'
+const API = 'http://127.0.0.1:8003'
 
 function App() {
   const menuItems = [
